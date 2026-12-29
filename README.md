@@ -58,7 +58,7 @@ The following are active entries in `lua/plugin_specs.lua` on the documented bra
 
 Several upstream or experimental integrations remain commented out in `lua/plugin_specs.lua`, including `nvim-cmp`, `blink.cmp`, `nvim-lspconfig`, `hop.nvim`, `vim-sandwich`, `UltiSnips`, `render-markdown.nvim`, `vimtex`, `nvim-notify`, `dashboard-nvim`, `firenvim`, and `asyncrun.vim`. These should not be presented as current features.
 
-Neovim's built-in diagnostics are configured in `lua/diagnostic-conf.lua`, but the presence of diagnostic configuration alone does not imply that a language server is installed or running.
+Neovim's built-in diagnostics are configured in `lua/diagnostic-conf.lua`. Native LSP registration in `lua/config/lsp.lua` enables LuaLS (`lua-language-server`) and Python LSP Server (`pylsp`) only if their executables are available. The base definitions in `lsp/` attach to matching Lua/Python buffers; no nvim-lspconfig plugin or remote Python provider is needed. Other server integrations are not enabled yet.
 
 ## Selected keybindings
 

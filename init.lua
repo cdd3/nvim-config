@@ -23,6 +23,9 @@ require("mappings")
 -- all the plugins installed and their configurations
 require("plugin_specs")
 
+-- Register available language servers for native filetype-based activation.
+require("config.lsp")
+
 -- diagnostic related config
 require("diagnostic-conf")
 
