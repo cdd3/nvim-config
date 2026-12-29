@@ -1,0 +1,33 @@
+= Zotero / Better BibTeX integration — deferred work register
+:revdate: 2026-12-29
+
+Status: deferred; planning only. Unrelated editor usability and Windows bootstrap work proceeds separately. No plugins, network connections, dependencies, or configuration changes have been authorized for this feature yet.
+
+== Objective
+
+Provide a portable, user-scoped way to cite references managed in Zotero from Neovim on Windows and Linux (including ARM Linux where feasible). Prefer a small integration surface and avoid requiring Zotero to run for normal editing or startup.
+
+== Open questions
+
+* ZOT-Q01: Which document workflows are actually required: Pandoc Markdown, LaTeX/BibLaTeX, Sphinx/reStructuredText, AsciiDoc/Antora, or others? Which citation syntax and processors apply to each?
+* ZOT-Q02: Should references be selected from a local bibliography export, a live Zotero/Better BibTeX endpoint, or both? What should work offline?
+* ZOT-Q03: Should Better BibTeX auto-export a library or selected collection to per-project bibliography files? Who owns and maintains those files?
+* ZOT-Q04: What citekey format and stability requirements apply? Do existing projects already use citekeys?
+* ZOT-Q05: What are the Windows/Linux installation, path discovery, and configuration requirements? Avoid committing personal library contents, credentials, or machine-specific paths.
+* ZOT-Q06: What local permissions, API exposure and authentication are needed? No organizational security policy changes or elevation.
+* ZOT-Q07: Is an existing maintained Neovim plugin compatible with the current configuration, or would a simpler local picker suffice?
+
+== Work register
+
+[cols="1,3,1",options="header"]
+|===
+| ID | Work | Status
+| ZOT-01 | Resolve workflow and source-of-truth questions above. | Open
+| ZOT-02 | Compare maintained integration options and local/offline behavior. | Open
+| ZOT-03 | Define configuration, dependency and security boundary. | Open
+| ZOT-04 | Implement minimal citation lookup and insertion for agreed formats. | Deferred
+| ZOT-05 | Verify bibliography refresh and citekey stability. | Deferred
+| ZOT-06 | Test Windows and Linux, without privileges or machine-wide settings; document setup and failure behavior. | Deferred
+|===
+
+Acceptance: the selected citation workflow works with an existing Zotero library, normal editing works when Zotero is unavailable, and setup remains portable and user-scoped.
