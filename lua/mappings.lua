@@ -300,7 +300,8 @@ keymap.set("n", "Q", "q", {
 keymap.set("n", "<Esc>", function()
   if spell_navigation.active() then
     spell_navigation.stop()
-    vim.notify("Text search navigation restored")
+    vim.notify("Spelling navigation ended; spell highlighting remains enabled")
+    return
   end
   vim.cmd("fclose!")
 end, {
