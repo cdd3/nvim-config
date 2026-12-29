@@ -125,8 +125,12 @@ end, { desc = "start spelling navigation backward" })
 local spell_nav_group = vim.api.nvim_create_augroup("spell_navigation", { clear = true })
 vim.api.nvim_create_autocmd("CmdlineEnter", {
   group = spell_nav_group,
-  pattern = { "/", "?" },
-  callback = spell_navigation.stop,
+  callback = function()
+    local cmdtype = vim.fn.getcmdtype()
+    if cmdtype == "/" or cmdtype == "?" then
+      spell_navigation.stop()
+    end
+  end,
 })
 vim.api.nvim_create_autocmd("BufLeave", {
   group = spell_nav_group,
