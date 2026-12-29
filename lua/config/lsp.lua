@@ -108,8 +108,14 @@ vim.lsp.config("*", {
 -- are reviewed. Neovim starts enabled servers only for matching buffers.
 local enabled_lsp_servers = {
   lua_ls = "lua-language-server",
-  pylsp = "pylsp",
 }
+
+-- Windows testing encountered an OS execution block launching pylsp.
+-- Do not launch it automatically or substitute an executable under managed
+-- policy. Preserve the native configuration for later policy-compliant review.
+if not vim.g.is_win then
+  enabled_lsp_servers.pylsp = "pylsp"
+end
 
 for server_name, lsp_executable in pairs(enabled_lsp_servers) do
   if utils.executable(lsp_executable) then
