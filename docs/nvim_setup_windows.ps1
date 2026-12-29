@@ -360,13 +360,12 @@ try {
     Write-Info "Completed npm phase; checking pip availability."
     if (Get-Command pip -ErrorAction SilentlyContinue) {
         Ensure-PipPackage @(
-            "pynvim",
             "python-lsp-server[all]",
             "pylsp-mypy",
             "python-lsp-isort"
         )
     } else {
-        Write-Info "[DryRun] Would install pip packages: pynvim, python-lsp-server[all], pylsp-mypy, python-lsp-isort (requires pip on PATH)."
+        Write-Info "[DryRun] Would install pip packages: python-lsp-server[all], pylsp-mypy, python-lsp-isort (requires pip on PATH)."
         if (-not $WhatIfPreference) {
             Write-Warn "pip not found. If you're relying on miniconda3, ensure its shims are on PATH or open a new terminal."
         }

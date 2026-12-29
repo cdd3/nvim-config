@@ -66,8 +66,9 @@ and that the output should be Python 3.x.
 
 ### Pynvim
 
-Nvim relies on [pynvim](https://github.com/neovim/pynvim) to communicate with plugins that utilize its Python binding.
-Pynvim is required by plugins such as [wilder.nvim](https://github.com/gelguy/wilder.nvim).
+[pynvim](https://github.com/neovim/pynvim) is required for Python remote plugins and embedded Python commands. The active Windows configuration does not require that provider, so it is disabled and the Windows installer does not require pynvim. Python editing, external language servers, and ordinary Python commands do not require pynvim. Existing installations are not removed.
+
+For configurations that actually require Python remote plugins, install pynvim only under the applicable platform and organization security policy. Linux provider configuration is unchanged.
 
 ```
 pip install -U pynvim

@@ -15,6 +15,13 @@ vim.g.logging_level = vim.log.levels.INFO
 vim.g.loaded_perl_provider = 0 -- Disable perl provider
 vim.g.loaded_ruby_provider = 0 -- Disable ruby provider
 vim.g.loaded_node_provider = 0 -- Disable node provider
+
+-- The active Windows configuration does not require Python remote plugins.
+-- Leave this optional provider disabled under organizational ASR policy.
+-- Python editing, external language servers and ordinary Python execution remain available.
+if vim.g.is_win then
+  vim.g.loaded_python3_provider = 0
+end
 vim.g.did_install_default_menus = 1 -- do not load menu
 
 -- Custom mapping <leader> (see `:h mapleader` for more info)
