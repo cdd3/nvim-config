@@ -99,7 +99,7 @@ Eighteenth checkpoint (2026-12-29): full Windows health report reviewed (three e
 [cols="1,3,2",options="header"]
 |===
 | Finding | Disposition | Status
-| WIN-06A fzf-lua | Active fuzzy search mappings require fzf or sk; neither available. Scoop main fzf manifest verified. Windows installer reuses either executable if already present; otherwise installs per-user fzf and checks PATH. Linux supply/installer follow-up deferred to Linux tests. | Implemented; run installer normally under standard-user policy, verify fzf --version and comma-ff/fg plus :checkhealth fzf_lua
+| WIN-06A fzf-lua | Active fuzzy search mappings require fzf or sk; neither available. Scoop main fzf manifest verified. Windows installer reuses either executable if already present; otherwise installs per-user fzf and checks PATH. Linux supply/installer follow-up deferred to Linux tests. | Windows user confirmed fzf 0.77 installed and fuzzy finder works; named health-check retest not reported
 | WIN-06B ZIP | Neovim 0.13 Lua zip.lua uses a new loaded_nvim_zip_plugin guard, so existing loaded_zipPlugin setting no longer disables it. Restore intended archive-browsing disable; no Info-ZIP requirement or old-zip fallback. | Implemented; restart and :checkhealth nvim.zip should report disabled
 | WIN-06C bufferline | Deprecated vim.F.if_nil call in upstream bufferline highlights.lua line 66, also present in current upstream main. Removal is advertised for Nvim 0.15. No local callsite to fix; do not monkey-patch installed plugin or force updates. Track upstream fix before 0.15 compatibility. | Open upstream dependency follow-up
 | WIN-06D graphics protocol | Terminal/GUI reports no supported graphics protocol; image rendering not required by configured workflow. | Accepted limitation
@@ -110,3 +110,5 @@ Eighteenth checkpoint (2026-12-29): full Windows health report reviewed (three e
 |===
 
 Retest after pulling and rerunning installer, then fully restarting Neovim (ZIP guard is evaluated at startup). Check fzf-lua picker functionality under current ASR/CFA policy. No runtime Neovim/PowerShell testing performed in editing environment. Keep all security controls enforced; report any block rather than bypassing it.
+
+Nineteenth checkpoint (2026-12-29): user confirms fzf 0.77 installation and working fuzzy finder. WIN-06A functional verification passes. Clarified that LSP enablement registers filetype/workspace-based automatic activation, not an unconditional server launch. A health report with zero active clients alone can be normal, but the supplied report also lists no enabled configurations; the repository's only config.lsp initialization is commented out. Inspect a supported open buffer and the enabled-configurations section before deciding LSP scope. ZIP health retest not yet reported. No executable changes in this checkpoint.
