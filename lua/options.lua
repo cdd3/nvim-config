@@ -87,6 +87,10 @@ opt.softtabstop = 4 -- Number of spaces in tab when editing
 opt.shiftwidth = 4 -- Number of spaces to use for autoindent
 opt.expandtab = true -- Expand tab to spaces so that tabs are spaces
 
+-- YAML's bundled ftplugin recommends two spaces. Keep our four-space default;
+-- project-specific EditorConfig settings can still override it.
+vim.g.yaml_recommended_style = 0
+
 -- Set matching pairs of characters and highlight matching brackets
 opt.matchpairs:append {
   "<:>",
