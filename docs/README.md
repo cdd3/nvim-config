@@ -39,6 +39,16 @@ From the top level of the cloned repo, run the script [nvim_setup_windows.ps1](n
 .\docs\nvim_setup_windows.ps1
 ```
 
+Display installer help without installing, updating, or changing configuration:
+
+```powershell
+.\docs\nvim_setup_windows.ps1 -Help
+.\docs\nvim_setup_windows.ps1 --help
+Get-Help .\docs\nvim_setup_windows.ps1 -Full
+```
+
+Configuration paths must be supplied as named parameters (`-NvimTargetDir`, `-NvimLink`); the only positional argument is the reserved `--help` form. The native `-WhatIf` flag is also supported.
+
 There is an option to "Dry Run" the script to preview what actions would be taken by using the -DryRun flag.
 
 ```

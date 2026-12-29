@@ -1,18 +1,79 @@
 #requires -Version 7.0
-[CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'Medium')]
+
+<#
+.SYNOPSIS
+Install or update the per-user Windows Neovim environment.
+
+.DESCRIPTION
+Run from the repository root in standard-user PowerShell 7. Installs
+prerequisites through Scoop, npm and pip, updates stable Neovim from
+Scoop main, and links the configuration directory. Existing security
+policy is respected; no elevation or machine-wide installation is required.
+
+.PARAMETER NvimTargetDir
+Configuration directory to link to. Defaults to the current directory.
+
+.PARAMETER NvimLink
+Configuration junction path. Defaults to $env:LOCALAPPDATA\nvim.
+
+.PARAMETER Force
+Permit replacement of an existing configuration path or junction. This
+can delete an existing directory and its contents; inspect the path first.
+
+.PARAMETER DryRun
+Preview changes without performing them. Equivalent to -WhatIf.
+
+.PARAMETER Help
+Display this help and return without performing setup.
+
+.PARAMETER HelpArgument
+Reserved positional argument for the literal --help form. Configuration
+paths must be supplied using -NvimTargetDir and -NvimLink.
+
+.EXAMPLE
+.\docs\nvim_setup_windows.ps1 -Help
+
+.EXAMPLE
+.\docs\nvim_setup_windows.ps1 --help
+
+.EXAMPLE
+.\docs\nvim_setup_windows.ps1 -DryRun
+
+.EXAMPLE
+.\docs\nvim_setup_windows.ps1 -WhatIf
+
+.EXAMPLE
+.\docs\nvim_setup_windows.ps1
+#>
+[CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'Medium', PositionalBinding = $false)]
 param(
-    # Where your nvim config should live (stow-like: default = current directory)
-    [string]$NvimTargetDir = (Resolve-Path -LiteralPath $PWD).Path,
-
-    # Link location (AppData\Local\nvim)
-    [string]$NvimLink = (Join-Path $env:LOCALAPPDATA 'nvim'),
-
-    # Replace an existing link/path if it points somewhere else
+    [string]$NvimTargetDir,
+    [string]$NvimLink,
     [switch]$Force,
+    [switch]$DryRun,
 
-    # Dry run mode (no changes). Uses PowerShell's native ShouldProcess/WhatIf engine.
-    [switch]$DryRun
+    # pwsh -File can interpret --help as a parameter named -help.
+    [Alias('-help')]
+    [switch]$Help,
+
+    # Interactive PowerShell parses --help as a positional string.
+    [Parameter(Position = 0)]
+    [ValidateSet('--help')]
+    [string]$HelpArgument
 )
+
+# Return before resolving paths, checking dependencies, or performing setup.
+if ($Help -or $HelpArgument -eq '--help') {
+    Get-Help -Name $PSCommandPath -Detailed
+    return
+}
+
+if (-not $PSBoundParameters.ContainsKey('NvimTargetDir')) {
+    $NvimTargetDir = (Resolve-Path -LiteralPath $PWD).Path
+}
+if (-not $PSBoundParameters.ContainsKey('NvimLink')) {
+    $NvimLink = Join-Path $env:LOCALAPPDATA 'nvim'
+}
 
 if ($DryRun) { $WhatIfPreference = $true }
 
