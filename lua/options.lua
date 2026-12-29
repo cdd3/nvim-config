@@ -82,9 +82,9 @@ opt.backup = true -- Create backup for files
 opt.backupcopy = "yes" -- Copy the original file to backupdir and overwrite it
 
 -- General tab settings
-opt.tabstop = 2 -- Number of visual spaces per TAB
-opt.softtabstop = 2 -- Number of spaces in tab when editing
-opt.shiftwidth = 2 -- Number of spaces to use for autoindent
+opt.tabstop = 4 -- Number of visual spaces per TAB
+opt.softtabstop = 4 -- Number of spaces in tab when editing
+opt.shiftwidth = 4 -- Number of spaces to use for autoindent
 opt.expandtab = true -- Expand tab to spaces so that tabs are spaces
 
 -- Set matching pairs of characters and highlight matching brackets
@@ -122,7 +122,7 @@ opt.wildmode = "list:longest"
 opt.scrolloff = 3
 
 -- Use mouse to select and resize windows, etc.
-opt.mouse = "n"
+opt.mouse = "a"
 opt.mousemodel = "popup" -- Set the behaviour of mouse
 opt.mousescroll = { "ver:1", "hor:0" }
 

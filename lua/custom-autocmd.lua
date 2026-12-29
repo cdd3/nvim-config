@@ -3,6 +3,17 @@ local api = vim.api
 
 local utils = require("utils")
 
+-- Enable spelling by default for prose, without globally enabling it for code.
+-- Code-comment coverage is tracked separately; syntax/Tree-sitter determines scope.
+api.nvim_create_autocmd("FileType", {
+  group = api.nvim_create_augroup("prose_spell", { clear = true }),
+  pattern = { "markdown", "rst", "asciidoc", "tex", "plaintex", "text" },
+  desc = "enable spell checking for prose",
+  callback = function()
+    vim.opt_local.spell = true
+  end,
+})
+
 -- Display a message when the current file is not in utf-8 format.
 -- Note that we need to use `unsilent` command here because of this issue:
 -- https://github.com/vim/vim/issues/4379

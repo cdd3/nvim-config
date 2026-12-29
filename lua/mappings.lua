@@ -104,9 +104,8 @@ keymap.set("n", "<leader>cd", "<cmd>lcd %:p:h<cr><cmd>pwd<cr>", { desc = "change
 -- Use Esc to quit builtin terminal
 keymap.set("t", "<Esc>", [[<c-\><c-n>]])
 
--- Toggle spell checking
-keymap.set("n", "<F11>", "<cmd>set spell!<cr>", { desc = "toggle spell" })
-keymap.set("i", "<F11>", "<c-o><cmd>set spell!<cr>", { desc = "toggle spell" })
+-- Toggle spell checking without relying on terminal-reserved function keys.
+keymap.set("n", "<leader>zs", "<cmd>setlocal spell!<cr>", { desc = "toggle spell" })
 
 -- Change text without putting it into the vim register,
 -- see https://stackoverflow.com/q/54255/6064933
@@ -170,11 +169,23 @@ keymap.set("n", "gB", '<cmd>call buf_utils#GoToBuffer(v:count, "backward")<cr>',
   desc = "go to buffer (backward)",
 })
 
--- Switch windows
-keymap.set("n", "<left>", "<c-w>h")
-keymap.set("n", "<Right>", "<C-W>l")
-keymap.set("n", "<Up>", "<C-W>k")
-keymap.set("n", "<Down>", "<C-W>j")
+-- Leave plain arrow keys at their native cursor-navigation defaults.
+-- Native Ctrl-W window-navigation mappings remain available.
+keymap.set("n", "<C-Left>", "b", { desc = "previous word" })
+keymap.set("n", "<C-Right>", "w", { desc = "next word" })
+keymap.set("n", "<C-Up>", "{", { desc = "previous paragraph" })
+keymap.set("n", "<C-Down>", "}", { desc = "next paragraph" })
+
+-- Word deletion in Insert mode. Do not overwrite the clipboard on forward delete.
+-- Some terminals conflate Ctrl-Backspace and Backspace; verify distinct key events.
+keymap.set("i", "<C-BS>", "<C-w>", { desc = "delete previous word" })
+keymap.set("i", "<C-Del>", function()
+  -- At the end of a line, avoid deleting the preceding character through Ctrl-O.
+  if vim.fn.col(".") > #vim.api.nvim_get_current_line() then
+    return "<Ignore>"
+  end
+  return '<C-o>"_dw'
+end, { expr = true, desc = "delete next word" })
 
 -- Text objects for URL
 keymap.set({ "x", "o" }, "iu", "<cmd>call text_obj#URL()<cr>", { desc = "URL text object" })

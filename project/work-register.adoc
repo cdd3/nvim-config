@@ -1,0 +1,47 @@
+= Editor usability and Windows setup improvements
+:revdate: 2026-12-29
+
+== Purpose and constraints
+
+Portable, repeatable Neovim configuration for individual users on Windows and Linux, including ARM where applicable. This is not a machine-wide or multi-user installer. No disabling, weakening, bypassing or changing organization-level security controls, including Microsoft Defender Controlled Folder Access (CFA); no required administrative privileges, silent elevation, or broad exceptions. Respect managed PowerShell execution policy. If a prerequisite cannot be installed under the current user's permissions and policy, report the exact failing action and stop safely.
+
+User's current test platform: Windows Terminal and PowerShell 7; Linux verification will follow. Prefer native Neovim behavior and avoid added dependencies where possible. Native split-window navigation is sufficient; preserving tab and buffer behavior is important.
+
+== Work register
+
+[cols="1,3,2",options="header"]
+|===
+| ID | Work / acceptance | Status
+| NV-01 | Normal-mode arrows move the cursor rather than switch windows; native Ctrl-W window operations remain. | Implemented; runtime test pending
+| NV-02 | Ctrl+Left/Right move by word; Ctrl+Up/Down move by paragraph in Normal mode. | Implemented; runtime test pending
+| NV-03 | Ctrl+Backspace/Delete delete the previous/next word in Insert mode; normal Backspace/Delete remain intact; test whitespace, punctuation, line ends and terminal key encoding. Forward deletion at end of line is currently a no-op to avoid deleting the preceding character. | Implemented candidate; runtime test pending
+| NV-04 | Mouse click positions cursor in Insert and Normal modes; scroll still works. | Implemented; runtime test pending
+| NV-05A | Replace intercepted F11 with comma-z-s in Normal mode; default spellchecking for Markdown, RST, AsciiDoc, TeX and plain text. Verify dictionary, suggestions, window/buffer transitions and code blocks. | Implemented candidate; runtime test pending
+| NV-05B | Design spelling navigation with n/N repeats after explicit spell navigation; /, ?, *, # return to normal text search. Existing hlslens n/N mappings must remain functional. Confirm UX before implementing. | Open
+| NV-05C | Check comments in code without marking identifiers or changing parser dependencies. Inspect syntax and Tree-sitter @spell/@nospell coverage, then test supported languages incrementally. | Open
+| NV-06 | Zotero and Better BibTeX. | Deferred to feature/zotero-integration, project/zotero/work-register.adoc
+| NV-07 | Four-space global indentation defaults; verify actual filetype-local values and preserve deliberate syntax-/project-specific overrides (such as Makefile tabs and EditorConfig). | Implemented; runtime test pending
+| WIN-01 | Reproduce standard-user CFA behavior, capture blocked process and destination, identify installer phase; adapt legitimate per-user installation where policy allows. No policy changes or elevation. | Open; diagnostic evidence needed
+| WIN-02 | Install/update to latest stable Neovim, refresh package metadata as appropriate, verify actual executable/version, distinguish dependency failures and avoid unrelated upgrades. | Open
+| WIN-03 | Support PowerShell -Help and requested --help (verify invocation behavior); print usage without mutations. Preserve -DryRun and -WhatIf. | Open
+| WIN-04 | Check native command exit codes and preserve useful failure output; explicitly distinguish already installed, incomplete and failed steps. Verify rerun safety, including an interrupted first installation. | Open
+|===
+
+== Windows CFA observation (reported; not independently reproduced)
+
+In elevated PowerShell, the first run generated a CFA complaint but a subsequent rerun completed without complaint. A non-administrative run must be the target configuration. It is not yet known which executable and protected path triggered CFA, whether the first run partially completed, or whether the second run simply skipped the affected action. Do not interpret elevation or rerun success as proof of a resolved security issue.
+
+Read-only diagnostics: capture timestamps and full script output; examine Microsoft-Windows-Windows Defender/Operational event 1123 (blocked folder access) around the first run, and identify process/path. Record current Scoop state, relevant PATH and actual Neovim executable/version. Redact private paths or identifying details before publishing logs; this repository is public. Do not alter CFA configuration.
+
+Reference: https://learn.microsoft.com/defender-endpoint/evaluate-controlled-folder-access
+
+== Verification sequence
+
+* Windows editor: test arrows, Ctrl-arrow motions, Insert-mode word deletion, mouse, spell toggle/defaults, indentation, split/window navigation and normal text search. Inspect effective mappings with :verbose map and local options with :verbose setlocal. Test both terminal and GUI if used.
+* Linux editor: repeat the same acceptance checks, including terminal key transmission.
+* Standard-user Windows installer: help and dry-run (no changes), controlled first installation on a suitable test host with CFA enforced, rerun/idempotence, pre-existing/older Neovim, interrupted installation, and explicit failure reporting.
+* Record test evidence and close items only after observed success.
+
+== Current checkpoint
+
+First-pass editor changes only. No Windows setup script edits or tests in this checkpoint. Runtime checks remain pending because the editing environment does not supply Neovim or PowerShell.

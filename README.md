@@ -76,7 +76,12 @@ The mappings below are defined in `lua/mappings.lua` or `lua/diagnostic-conf.lua
 | `<leader>y` | Yank the entire buffer |
 | `<leader>cl` | Toggle cursor column |
 | `<leader>cb` | Blink cursor line and column |
-| `<F11>` | Toggle spell checking |
+| `<leader>zs` | Toggle spell checking in Normal mode |
+| Arrow keys | Native cursor movement |
+| `<C-Left>` / `<C-Right>` | Previous / next word (Normal mode) |
+| `<C-Up>` / `<C-Down>` | Previous / next paragraph (Normal mode) |
+| `<C-BS>` / `<C-Del>` | Delete previous / next word (Insert mode; terminal support required) |
+| `<C-W>h/j/k/l` | Native split-window navigation |
 | `\\x` | Close quickfix and location lists |
 | `\\d` | Delete current buffer and switch to previous |
 | `\\D` | Delete other listed buffers |
