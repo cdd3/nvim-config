@@ -5,7 +5,7 @@ vim.loader.enable()
 
 local utils = require("utils")
 
-local expected_version = "0.12.6"
+local expected_version = "0.13.0"
 utils.is_compatible_version(expected_version)
 
 -- some global settings

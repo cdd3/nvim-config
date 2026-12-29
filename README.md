@@ -6,7 +6,7 @@ The configuration is Lua-based, uses [lazy.nvim](https://github.com/folke/lazy.n
 
 ## Requirements
 
-- **Neovim:** `init.lua` currently checks for version **0.12.6** and warns when the installed version differs. The check is advisory rather than a hard failure.
+- **Neovim:** `init.lua` currently checks for version **0.13.0** and warns when the installed version differs. The check is advisory rather than a hard failure.
 - **Git:** used to bootstrap lazy.nvim and download plugins.
 - **Terminal:** true-color support is enabled; a Nerd Font is recommended for icon glyphs. Monaspice Nerd Font is one suitable option, but is not required by the configuration itself.
 - **Optional tools:** `rg` is used for grep when available; `tmux` enables tmux-specific syntax support. Other tools may be required for particular workflows.
@@ -147,7 +147,7 @@ This configuration deliberately retains some disabled plugin specifications for 
 ### Known items to verify
 
 - **Fugitive loading:** `vim-fugitive` uses `User InGitRepo`. Both the event-triggering helper in `lua/utils.lua` and the corresponding autocommand in `lua/custom-autocmd.lua` are commented out. No active trigger was found in the reviewed modules; verify loading at runtime before relying on the Git mappings.
-- **Theme selection:** `init.lua` returns before calling `color_scheme.rand_colorscheme()`, leaving that call unreachable. The theme plugins are declared, but automatic random theme selection is not active through this path.\n- **Version policy:** `init.lua` checks for exactly 0.12.6; decide whether this should remain an exact-version advisory or become a minimum-version check.
+- **Theme selection:** `init.lua` returns before calling `color_scheme.rand_colorscheme()`, leaving that call unreachable. The theme plugins are declared, but automatic random theme selection is not active through this path.\n- **Version policy:** `init.lua` checks for exactly 0.13.0; decide whether this should remain an exact-version advisory or become a minimum-version check.
 - **Platform coverage:** Linux, macOS, and Windows are detected, but plugin behavior and dependencies vary. Verify each platform before claiming identical support.
 - **Keybinding scope:** the documented mappings were checked in the relevant plugin modules, but this is not an exhaustive inventory of plugin-default mappings or every optional/disabled configuration module.
 
