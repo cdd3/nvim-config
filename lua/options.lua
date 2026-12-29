@@ -190,6 +190,7 @@ opt.winborder = "none"
 opt.complete:append("kspell")
 opt.complete:remove { "w", "b", "u", "t" }
 
+opt.spell = false -- Enable explicitly with ,zs or ,zn / ,zN.
 opt.spelllang = { "en", "cjk" } -- Spell languages
 opt.spellsuggest:append("9") -- Show 9 spell suggestions at most
 

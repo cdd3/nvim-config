@@ -3,17 +3,6 @@ local api = vim.api
 
 local utils = require("utils")
 
--- Enable spelling for prose and a verified set of code filetypes.
--- Native syntax @Spell and Tree-sitter @spell decide which regions are checked.
-api.nvim_create_autocmd("FileType", {
-  group = api.nvim_create_augroup("prose_spell", { clear = true }),
-  pattern = { "markdown", "rst", "asciidoc", "tex", "plaintex", "text" },
-  desc = "enable spell checking for prose",
-  callback = function()
-    vim.opt_local.spell = true
-  end,
-})
-
 -- Start with languages whose legacy syntax or Tree-sitter queries mark comments.
 -- YAML legacy syntax is supplemented in after/syntax/yaml.vim.
 -- Native rules may also mark prose strings or docstrings.
@@ -35,14 +24,11 @@ local code_spell_group = api.nvim_create_augroup("code_spell", { clear = true })
 api.nvim_create_autocmd("FileType", {
   group = code_spell_group,
   pattern = code_spell_filetypes,
-  desc = "enable syntax-scoped spell checking for code",
-  callback = function(args)
+  desc = "configure syntax-scoped spelling for code when enabled",
+  callback = function()
     -- Avoid whole-buffer spelling if syntax or parser regions are unavailable.
     vim.opt_local.spelloptions:append("noplainbuffer")
     vim.cmd("syntax spell notoplevel")
-    for _, win in ipairs(fn.win_findbuf(args.buf)) do
-      vim.wo[win][0].spell = true
-    end
   end,
 })
 

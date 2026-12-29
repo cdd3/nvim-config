@@ -91,7 +91,7 @@ The mappings below are defined in `lua/mappings.lua` or `lua/diagnostic-conf.lua
 | `<Space>qw` | Populate quickfix from diagnostics |
 | `<Space>qb` | Populate quickfix from current buffer diagnostics |
 
-Spell checking is enabled by default for prose files and comments in Lua, Python, PowerShell, shell (`sh`/`zsh`), Vimscript, TOML, YAML, JavaScript and Go. Native syntax/Tree-sitter regions may also include strings or docstrings. Other code filetypes are not enabled by default yet. Use `,zs` to toggle spelling locally and `,zn` to enter spelling navigation.
+Spell checking is off by default. Use `,zs` to toggle spell highlighting locally, or `,zn` / `,zN` to enable spell checking and enter spelling navigation. When enabled, native syntax/Tree-sitter regions support comments in Lua, Python, PowerShell, shell (`sh`/`zsh`), Vimscript, TOML, YAML, JavaScript and Go, and may also include strings or docstrings. Escape exits spelling navigation without disabling highlighting.
 
 The leader key is **comma** (`,`), set in `lua/globals.lua`. The literal Space key is also used for some mappings. Use `:verbose map {lhs}` to inspect effective mappings.
 
