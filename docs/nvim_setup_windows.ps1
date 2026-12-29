@@ -186,14 +186,8 @@ try {
     Write-Info "Force:         $Force"
     Write-Info "DryRun:        $DryRun"
 
-    # Best-effort execution policy (won't hard fail in managed environments)
-    Invoke-IfApproved -Action 'Set ExecutionPolicy' -Target 'CurrentUser RemoteSigned' -Do {
-        try {
-            Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
-        } catch {
-            Write-Warn "Could not set ExecutionPolicy (likely policy-managed). Continuing. Details: $($_.Exception.Message)"
-        }
-    }
+    # Respect existing execution policy; this running script does not need to modify it.
+    Write-Info "Effective PowerShell execution policy: $(Get-ExecutionPolicy)"
 
     Ensure-Scoop
 
