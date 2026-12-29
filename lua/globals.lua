@@ -49,6 +49,7 @@ vim.g.loaded_2html_plugin = 1
 -- Do not load zipPlugin.vim, gzip.vim and tarPlugin.vim (all these plugins are
 -- related to checking files inside compressed files)
 vim.g.loaded_zipPlugin = 1
+vim.g.loaded_nvim_zip_plugin = 1 -- Neovim 0.13+ Lua ZIP implementation; archive browsing remains disabled.
 vim.g.loaded_gzip = 1
 vim.g.loaded_tarPlugin = 1
 

@@ -55,7 +55,7 @@ There is an option to "Dry Run" the script to preview what actions would be take
 .\docs\nvim_setup_windows.ps1 -DryRun
 ```
 
-The Windows installer is intended for a standard user with existing organizational security policy intact. Close Neovim before running the installer. The script refreshes Scoop core and bucket metadata, installs or updates stable Neovim from Scoop main, and verifies the version resolved on PATH. It does not request upgrades to unrelated installed apps or override holds. The freshness check is relative to Scoop main's refreshed metadata.
+The Windows installer is intended for a standard user with existing organizational security policy intact. Close Neovim before running the installer. The script refreshes Scoop core and bucket metadata, installs or updates stable Neovim from Scoop main, and verifies the version resolved on PATH. It does not request upgrades to unrelated installed apps or override holds. The freshness check is relative to Scoop main's refreshed metadata. The installer also supplies the active fzf-lua plugin's required `fzf` executable via Scoop if neither `fzf` nor `sk` is already on PATH.
 
 There is also a `-Force` option for replacing an existing configuration link/path. Use it only after checking the existing path. If managed security policy prevents execution or a required installation, stop and diagnose the block rather than relaxing policy or elevating the script.
 

@@ -26,7 +26,7 @@ User's current test platform: Windows Terminal and PowerShell 7; Linux verificat
 | WIN-03 | Support PowerShell -Help and requested --help (verify invocation behavior); print usage without mutations. Preserve -DryRun and -WhatIf. | Windows acceptance passed
 | WIN-04 | Check native command exit codes and preserve useful failure output; explicitly distinguish already installed, incomplete and failed steps. Verify rerun safety, including an interrupted first installation. | Windows installer rerun completed without error; interrupted/failure-path tests pending
 | WIN-05 | Investigate Windows security notification during :checkhealth, identify event, process, operation and triggering healthcheck. Do not weaken org policy. | Windows full health-check retest passed (no notification); event-log confirmation pending
-| WIN-06 | Review remaining :checkhealth findings, distinguish actionable failures from intentionally disabled or optional capabilities, and resolve required dependencies under existing user privileges and security policy. | Active; Windows full health report requested, collection pending
+| WIN-06 | Review remaining :checkhealth findings, distinguish actionable failures from intentionally disabled or optional capabilities, and resolve required dependencies under existing user privileges and security policy. | Report reviewed; required fzf and intended ZIP disable fixes implemented; Windows verification pending
 |===
 
 == Windows CFA observation (reported; not independently reproduced)
@@ -93,3 +93,20 @@ Fifteenth checkpoint (2026-12-29): user reports spelling is enabled by default a
 Sixteenth checkpoint (2026-12-29): user confirms spelling is correctly disabled by default after the opt-in change. Windows startup default-off verification passes. Existing spelling toggle/navigation and comment acceptance results remain recorded; full regression of those behaviors after the default-off change is not separately reported. No executable changes in this checkpoint.
 
 Seventeenth checkpoint (2026-12-29): begin WIN-06 by collecting the full configured Windows :checkhealth buffer as a plain-text file under the user's TEMP directory. Review findings against actual active feature requirements; separate intended provider disables and optional capability notices from actionable runtime failures. Preserve standard-user installation and organizational security policy, avoid unnecessary dependencies and do not publish raw private logs. No health report received yet; no configuration changes made.
+
+Eighteenth checkpoint (2026-12-29): full Windows health report reviewed (three errors and four warnings). Neovim 0.13.0, configuration/runtime, release build, clipboard, provider configuration, Lazy and Tree-sitter checks passed. No raw private logs or local paths published.
+
+[cols="1,3,2",options="header"]
+|===
+| Finding | Disposition | Status
+| WIN-06A fzf-lua | Active fuzzy search mappings require fzf or sk; neither available. Scoop main fzf manifest verified. Windows installer reuses either executable if already present; otherwise installs per-user fzf and checks PATH. Linux supply/installer follow-up deferred to Linux tests. | Implemented; run installer normally under standard-user policy, verify fzf --version and comma-ff/fg plus :checkhealth fzf_lua
+| WIN-06B ZIP | Neovim 0.13 Lua zip.lua uses a new loaded_nvim_zip_plugin guard, so existing loaded_zipPlugin setting no longer disables it. Restore intended archive-browsing disable; no Info-ZIP requirement or old-zip fallback. | Implemented; restart and :checkhealth nvim.zip should report disabled
+| WIN-06C bufferline | Deprecated vim.F.if_nil call in upstream bufferline highlights.lua line 66, also present in current upstream main. Removal is advertised for Nvim 0.15. No local callsite to fix; do not monkey-patch installed plugin or force updates. Track upstream fix before 0.15 compatibility. | Open upstream dependency follow-up
+| WIN-06D graphics protocol | Terminal/GUI reports no supported graphics protocol; image rendering not required by configured workflow. | Accepted limitation
+| WIN-06E OpenSSH | Windows OpenSSH has no ControlMaster support for Neovim :connect ssh://. Normal SSH remains available. | Accepted limitation; no alternate SSH client installed
+| WIN-06F which-key | c/cc and gc/gcc are expected operator/line command prefixes; no duplicate mappings reported. | Informational, no change
+| WIN-06G LSP | No active or enabled language server in report. Active plugin specs comment out nvim-lspconfig and the LSP setup call; installer language server packages alone do not activate clients. No LSP activation in this round; decide desired language coverage and dependencies separately. | Feature-scope decision pending
+| WIN-06H providers | Python/Node/Perl/Ruby providers intentionally disabled on Windows; clipboard healthy. | Accepted configuration; no policy changes
+|===
+
+Retest after pulling and rerunning installer, then fully restarting Neovim (ZIP guard is evaluated at startup). Check fzf-lua picker functionality under current ASR/CFA policy. No runtime Neovim/PowerShell testing performed in editing environment. Keep all security controls enforced; report any block rather than bypassing it.

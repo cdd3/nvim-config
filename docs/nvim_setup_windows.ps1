@@ -393,6 +393,16 @@ try {
         # Core tools
         Ensure-ScoopPackage nodejs
         Ensure-ScoopPackage ripgrep
+
+        # fzf-lua requires either fzf or skim on PATH. Reuse an existing executable.
+        if (Get-Command -Name fzf, sk -CommandType Application -ErrorAction SilentlyContinue) {
+            Write-Info 'Fuzzy finder (fzf or sk) already available on PATH.'
+        } else {
+            Ensure-ScoopPackage fzf
+            if (-not $WhatIfPreference -and -not (Get-Command fzf -CommandType Application -ErrorAction SilentlyContinue)) {
+                throw "fzf installation did not make its executable available on PATH. Check the Scoop shim and rerun."
+            }
+        }
         Ensure-ScoopPackage universal-ctags
         Ensure-ScoopPackage miniconda3
         Ensure-ScoopPackage vcredist2022

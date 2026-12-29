@@ -134,7 +134,8 @@ The file tree also has its own plugin-default mappings. Check its built-in help 
 - `lazydev.nvim` enhances Lua language-server workspace metadata but does **not** itself install or enable a language server.
 - Saving Python or Lua files runs an optional formatting **check** using `black --check` or `stylua --check`, respectively, when the executable exists. This is not automatic formatting.
 - Indentation defaults to four spaces, including YAML (its bundled two-space recommendation is disabled). Native Makefile and Go tab behavior remains intact, and project-specific `.editorconfig` or modelines may override the defaults. The existing StyLua formatter configuration still specifies two-space indentation for this repository; the editor default does not change that formatting policy. When the completion menu is active, Tab may select a completion instead of inserting indentation.
-- Search via `fzf-lua` may depend on external search utilities; `rg` is also used as the configured grep program when present.
+- `fzf-lua` requires `fzf` or `sk` on PATH; the Windows installer supplies `fzf` through Scoop if neither is present. Linux users must supply one of these executables separately until Linux installer verification. `rg` is also used as the configured grep program when present.
+- Built-in ZIP archive browsing remains intentionally disabled, including the Neovim 0.13 Lua implementation; normal external archive utilities are unaffected.
 
 
 ## Maintenance and troubleshooting
