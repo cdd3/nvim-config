@@ -19,8 +19,8 @@ if ($DryRun) { $WhatIfPreference = $true }
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-function Write-Info([string]$msg) { Write-Host "[INFO] $msg`n" }
-function Write-Warn([string]$msg) { Write-Warning "[WARNING] $msg`n" }
+function Write-Info([string]$msg) { Write-Host "[$(Get-Date -Format o)] [INFO] $msg`n" }
+function Write-Warn([string]$msg) { Write-Warning "[$(Get-Date -Format o)] [WARNING] $msg`n" }
 
 function Invoke-IfApproved {
     param(
@@ -75,6 +75,7 @@ function Ensure-ScoopBucket([string]$BucketName) {
 
 function Ensure-ScoopPackage([string]$PackageName) {
     Assert-Command scoop
+    Write-Info "Checking Scoop package: $PackageName (scoop list)"
     $installed = scoop list 2>$null | Select-String -Pattern "^\s*$PackageName\s" -Quiet
     if ($installed) {
         Write-Info "Scoop package already installed: $PackageName"
@@ -82,21 +83,25 @@ function Ensure-ScoopPackage([string]$PackageName) {
     }
 
     Invoke-IfApproved -Action 'Install scoop package' -Target $PackageName -Do {
-        scoop install $PackageName | Out-Null
+        Write-Info "Running scoop install $PackageName"
+        scoop install $PackageName
         Write-Info "Installed scoop package: $PackageName"
     }
 }
 
 function Ensure-NpmGlobalPackage([string]$PackageName) {
     Assert-Command npm
+    Write-Info "Checking npm global package: $PackageName (npm ls -g)"
     $list = npm ls -g --depth=0 --parseable 2>$null
+    Write-Info "Completed npm package check: $PackageName"
     if ($list -and ($list | Select-String -Pattern "[\\/]$PackageName$" -Quiet)) {
         Write-Info "npm global already installed: $PackageName"
         return
     }
 
     Invoke-IfApproved -Action 'Install npm global' -Target $PackageName -Do {
-        npm install -g $PackageName | Out-Null
+        Write-Info "Running npm install -g $PackageName"
+        npm install -g $PackageName
         Write-Info "Installed npm global: $PackageName"
     }
 }
@@ -105,13 +110,16 @@ function Ensure-PipPackage([string[]]$Packages) {
     Assert-Command pip
     foreach ($pkg in $Packages) {
         $exists = $true
+        Write-Info "Checking pip package: $pkg (pip show)"
         try { pip show $pkg 1>$null 2>$null } catch { $exists = $false }
+        Write-Info "Completed pip package check: $pkg"
 
         if ($exists) {
             Write-Info "pip package already present: $pkg"
         } else {
             Invoke-IfApproved -Action 'Install pip package' -Target $pkg -Do {
-                pip install -U $pkg | Out-Null
+                Write-Info "Running pip install -U $pkg"
+                pip install -U $pkg
                 Write-Info "Installed pip package: $pkg"
             }
         }
@@ -229,6 +237,7 @@ try {
     }
 
     # Language servers / python tooling
+    Write-Info "Completed Scoop package phase; checking npm availability."
     if (Get-Command npm -ErrorAction SilentlyContinue) {
         Ensure-NpmGlobalPackage vim-language-server
         Ensure-NpmGlobalPackage bash-language-server
@@ -239,6 +248,7 @@ try {
         }
     }
 
+    Write-Info "Completed npm phase; checking pip availability."
     if (Get-Command pip -ErrorAction SilentlyContinue) {
         Ensure-PipPackage @(
             "pynvim",
@@ -254,6 +264,7 @@ try {
     }
 
     # stow-like: link AppData\Local\nvim -> current working dir (or -NvimTargetDir)
+    Write-Info "Completed pip phase; checking configuration junction."
     Ensure-Junction -Link $NvimLink -Target $NvimTargetDir
 
     Write-Info "=== NVIM Windows setup complete ==="

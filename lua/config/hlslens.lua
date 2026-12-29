@@ -2,6 +2,7 @@ local api = vim.api
 local keymap = vim.keymap
 
 local hlslens = require("hlslens")
+local spell_navigation = require("spell-navigation")
 
 hlslens.setup {
   calm_down = true,
@@ -25,13 +26,21 @@ end
 
 keymap.set("n", "n", "", {
   callback = function()
-    activate_hlslens("n")
+    if spell_navigation.active() then
+      spell_navigation.jump(false)
+    else
+      activate_hlslens("n")
+    end
   end,
 })
 
 keymap.set("n", "N", "", {
   callback = function()
-    activate_hlslens("N")
+    if spell_navigation.active() then
+      spell_navigation.jump(true)
+    else
+      activate_hlslens("N")
+    end
   end,
 })
 
@@ -48,6 +57,7 @@ end
 
 keymap.set("n", "*", "", {
   callback = function()
+    spell_navigation.stop()
     local cursor_word_empty, cursor_word = check_cursor_word()
     if cursor_word_empty then
       return
@@ -67,6 +77,7 @@ keymap.set("n", "*", "", {
 })
 keymap.set("n", "#", "", {
   callback = function()
+    spell_navigation.stop()
     local cursor_word_empty, cursor_word = check_cursor_word()
     if cursor_word_empty then
       return

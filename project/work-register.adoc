@@ -13,15 +13,15 @@ User's current test platform: Windows Terminal and PowerShell 7; Linux verificat
 |===
 | ID | Work / acceptance | Status
 | NV-01 | Normal-mode arrows move the cursor rather than switch windows; native Ctrl-W window operations remain. | Implemented; runtime test pending
-| NV-02 | Ctrl+Left/Right move by word; Ctrl+Up/Down move by paragraph in Normal mode. | Implemented; runtime test pending
-| NV-03 | Ctrl+Backspace/Delete delete the previous/next word in Insert mode; normal Backspace/Delete remain intact; test whitespace, punctuation, line ends and terminal key encoding. Forward deletion at end of line is currently a no-op to avoid deleting the preceding character. | Implemented candidate; runtime test pending
-| NV-04 | Mouse click positions cursor in Insert and Normal modes; scroll still works. | Implemented; runtime test pending
-| NV-05A | Replace intercepted F11 with comma-z-s in Normal mode; default spellchecking for Markdown, RST, AsciiDoc, TeX and plain text. Verify dictionary, suggestions, window/buffer transitions and code blocks. | Implemented candidate; runtime test pending
-| NV-05B | Design spelling navigation with n/N repeats after explicit spell navigation; /, ?, *, # return to normal text search. Existing hlslens n/N mappings must remain functional. Confirm UX before implementing. | Open
+| NV-02 | Ctrl+Left/Right move by word in Normal mode; Ctrl+Up/Down move by paragraph in Normal and Insert mode. | Windows Normal Ctrl+Up/Down passed; Insert mapping added; retest pending
+| NV-03 | Ctrl+Backspace/Delete delete the previous/next word in Insert mode; normal Backspace/Delete remain intact; test whitespace, punctuation, line ends and terminal key encoding. Forward deletion at end of line is currently a no-op to avoid deleting the preceding character. | Windows Insert-mode Ctrl+Backspace/Delete passed; edge cases and Linux pending
+| NV-04 | Mouse click positions cursor in Insert and Normal modes; scroll still works. | Windows Insert click passed; remaining checks pending
+| NV-05A | Replace intercepted F11 with comma-z-s in Normal mode; default spellchecking for Markdown, RST, AsciiDoc, TeX and plain text. Verify dictionary, suggestions, window/buffer transitions and code blocks. | Windows toggle passed; defaults and other checks pending
+| NV-05B | Explicit spelling navigation with comma-z-n or comma-z-N, repeat n/N; Esc, /, ?, *, # or buffer change exit. Preserve hlslens text-search navigation. | Implemented candidate; runtime test pending
 | NV-05C | Check comments in code without marking identifiers or changing parser dependencies. Inspect syntax and Tree-sitter @spell/@nospell coverage, then test supported languages incrementally. | Open
 | NV-06 | Zotero and Better BibTeX. | Deferred to feature/zotero-integration, project/zotero/work-register.adoc
 | NV-07 | Four-space global indentation defaults; verify actual filetype-local values and preserve deliberate syntax-/project-specific overrides (such as Makefile tabs and EditorConfig). | Implemented; runtime test pending
-| WIN-01 | Reproduce standard-user CFA behavior, capture blocked process and destination, identify installer phase; adapt legitimate per-user installation where policy allows. No policy changes or elevation. | Open; diagnostic evidence needed
+| WIN-01 | Reproduce standard-user CFA behavior, capture blocked process and destination, identify installer phase; adapt legitimate per-user installation where policy allows. No policy changes or elevation. | Blocked process and directory identified; instrumented rerun pending
 | WIN-02 | Install/update to latest stable Neovim, refresh package metadata as appropriate, verify actual executable/version, distinguish dependency failures and avoid unrelated upgrades. | Open
 | WIN-03 | Support PowerShell -Help and requested --help (verify invocation behavior); print usage without mutations. Preserve -DryRun and -WhatIf. | Open
 | WIN-04 | Check native command exit codes and preserve useful failure output; explicitly distinguish already installed, incomplete and failed steps. Verify rerun safety, including an interrupted first installation. | Open
@@ -29,7 +29,11 @@ User's current test platform: Windows Terminal and PowerShell 7; Linux verificat
 
 == Windows CFA observation (reported; not independently reproduced)
 
-In elevated PowerShell, the first run generated a CFA complaint but a subsequent rerun completed without complaint. A non-administrative run must be the target configuration. It is not yet known which executable and protected path triggered CFA, whether the first run partially completed, or whether the second run simply skipped the affected action. Do not interpret elevation or rerun success as proof of a resolved security issue.
+Initially, in elevated PowerShell, the first run generated a CFA complaint but a subsequent rerun completed without complaint. A non-administrative run must be the target configuration.
+
+On 2026-12-29 Windows testing, CFA event 1123 identified PowerShell 7 (pwsh.exe) attempting to modify the current user's Documents/PowerShell directory. A fresh event at 11:51:28 local time occurred during an installer rerun, reported after the lua-language-server installation message. The exact responsible installer command is not known: the next operations are npm and pip checks/installs, and a notification may be delayed. An earlier unrelated PowerShell module installation also encountered a blocked Documents/PowerShell/Modules path. No personal identity or raw event log is published.
+
+Timestamped phase and package-operation logging was added, and installation output is no longer discarded for Scoop, npm and pip installs. This is diagnostic only; no changes to policy or installation scope. Do not interpret elevation or rerun success as proof of a resolved security issue. Native command failure handling remains WIN-04.
 
 Read-only diagnostics: capture timestamps and full script output; examine Microsoft-Windows-Windows Defender/Operational event 1123 (blocked folder access) around the first run, and identify process/path. Record current Scoop state, relevant PATH and actual Neovim executable/version. Redact private paths or identifying details before publishing logs; this repository is public. Do not alter CFA configuration.
 
@@ -44,4 +48,6 @@ Reference: https://learn.microsoft.com/defender-endpoint/evaluate-controlled-fol
 
 == Current checkpoint
 
-First-pass editor changes only. No Windows setup script edits or tests in this checkpoint. Runtime checks remain pending because the editing environment does not supply Neovim or PowerShell.
+Windows user testing of the first editor checkpoint confirms Insert-mode mouse and word deletion, Normal-mode Ctrl+Up/Down, and spelling toggle. Normal-mode Delete is native behavior and remains intact; inspect :verbose nmap <Del> if a runtime plugin override is suspected.
+
+Second checkpoint: Insert-mode paragraph navigation and explicit spelling repeat context added; diagnostic timestamps added to Windows installer. Runtime verification of these changes remains pending because the editing environment does not supply Neovim or PowerShell. Windows install version, help, and full native command error-handling work remain open.

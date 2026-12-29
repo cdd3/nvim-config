@@ -77,9 +77,10 @@ The mappings below are defined in `lua/mappings.lua` or `lua/diagnostic-conf.lua
 | `<leader>cl` | Toggle cursor column |
 | `<leader>cb` | Blink cursor line and column |
 | `<leader>zs` | Toggle spell checking in Normal mode |
+| `<leader>zn` / `<leader>zN` | Start forward / backward spelling navigation; n/N move to next/previous error; Esc, text search or buffer change exits the repeat context |
 | Arrow keys | Native cursor movement |
 | `<C-Left>` / `<C-Right>` | Previous / next word (Normal mode) |
-| `<C-Up>` / `<C-Down>` | Previous / next paragraph (Normal mode) |
+| `<C-Up>` / `<C-Down>` | Previous / next paragraph (Normal and Insert modes) |
 | `<C-BS>` / `<C-Del>` | Delete previous / next word (Insert mode; terminal support required) |
 | `<C-W>h/j/k/l` | Native split-window navigation |
 | `\\x` | Close quickfix and location lists |
@@ -120,7 +121,7 @@ These mappings were checked against the corresponding active plugin configuratio
 | `<leader>gbd` | Fugitive | Enter branch deletion command |
 | `<leader>gf` | Fugitive | Enter fetch command |
 | `<leader>gb` (Visual) | Fugitive | Blame selection |
-| `n` / `N` / `*` / `#` | hlslens | Search navigation with match highlighting |
+| `n` / `N` / `*` / `#` | hlslens | Search navigation with match highlighting; n/N navigate spelling errors in the explicit spelling navigation context |
 
 The file tree also has its own plugin-default mappings. Check its built-in help for those operations. This table documents explicit local mappings, not every mapping supplied by plugins.
 

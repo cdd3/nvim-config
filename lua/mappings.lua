@@ -1,5 +1,6 @@
 local keymap = vim.keymap
 local uv = vim.uv
+local spell_navigation = require("spell-navigation")
 
 -- Save key strokes (now we do not need to press shift to enter command mode).
 keymap.set({ "n", "x" }, ";", ":")
@@ -105,7 +106,32 @@ keymap.set("n", "<leader>cd", "<cmd>lcd %:p:h<cr><cmd>pwd<cr>", { desc = "change
 keymap.set("t", "<Esc>", [[<c-\><c-n>]])
 
 -- Toggle spell checking without relying on terminal-reserved function keys.
-keymap.set("n", "<leader>zs", "<cmd>setlocal spell!<cr>", { desc = "toggle spell" })
+keymap.set("n", "<leader>zs", function()
+  vim.opt_local.spell = not vim.wo.spell
+  if not vim.wo.spell then
+    spell_navigation.stop()
+  end
+end, { desc = "toggle spell" })
+
+keymap.set("n", "<leader>zn", function()
+  spell_navigation.start(false)
+end, { desc = "start spelling navigation forward" })
+
+keymap.set("n", "<leader>zN", function()
+  spell_navigation.start(true)
+end, { desc = "start spelling navigation backward" })
+
+-- Starting a text search or changing buffers exits the spelling repeat context.
+local spell_nav_group = vim.api.nvim_create_augroup("spell_navigation", { clear = true })
+vim.api.nvim_create_autocmd("CmdlineEnter", {
+  group = spell_nav_group,
+  pattern = { "/", "?" },
+  callback = spell_navigation.stop,
+})
+vim.api.nvim_create_autocmd("BufLeave", {
+  group = spell_nav_group,
+  callback = spell_navigation.stop,
+})
 
 -- Change text without putting it into the vim register,
 -- see https://stackoverflow.com/q/54255/6064933
@@ -175,6 +201,8 @@ keymap.set("n", "<C-Left>", "b", { desc = "previous word" })
 keymap.set("n", "<C-Right>", "w", { desc = "next word" })
 keymap.set("n", "<C-Up>", "{", { desc = "previous paragraph" })
 keymap.set("n", "<C-Down>", "}", { desc = "next paragraph" })
+keymap.set("i", "<C-Up>", "<C-o>{", { desc = "previous paragraph" })
+keymap.set("i", "<C-Down>", "<C-o>}", { desc = "next paragraph" })
 
 -- Word deletion in Insert mode. Do not overwrite the clipboard on forward delete.
 -- Some terminals conflate Ctrl-Backspace and Backspace; verify distinct key events.
@@ -266,6 +294,10 @@ keymap.set("n", "Q", "q", {
 })
 
 keymap.set("n", "<Esc>", function()
+  if spell_navigation.active() then
+    spell_navigation.stop()
+    vim.notify("Text search navigation restored")
+  end
   vim.cmd("fclose!")
 end, {
   desc = "close floating win",
